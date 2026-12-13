@@ -1,5 +1,6 @@
+// AI-assisted - see AI-USAGE.md #5 (search navigation)
 import { useId, useState } from 'react'
-import { useNavigate } from 'react-router' //AI ASSISTED
+import { useNavigate } from 'react-router'
 import { getSearchPath, hasSearchFilters } from '../data/searchMovies.js' // AI-assisted - see AI-USAGE.md #7
 import '../styles/Search.css'
 
@@ -8,7 +9,7 @@ import '../styles/Search.css'
 export default function SearchBar({ initialQuery = '', variant = 'nav', filters }) {
   const [query, setQuery] = useState(initialQuery)
   const inputId = useId()
-  const navigate = useNavigate() //AI ASSISTED
+  const navigate = useNavigate()
 
   function handleSubmit(event) {
     event.preventDefault()

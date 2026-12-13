@@ -2,7 +2,6 @@ node_modules/
 dist/
 .vite/
 *.local
-# //AI ASSISTED
+# AI-assisted - see AI-USAGE.md #1
 .env
-# //AI ASSISTED
 .netlify/

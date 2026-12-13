@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #1 (live search and request states)
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router' // AI-assisted - see AI-USAGE.md #7
 import MovieCard from '../components/MovieCard.jsx'
 import SearchFilters from '../components/SearchFilters.jsx' // AI-assisted - see AI-USAGE.md #7
@@ -18,25 +19,25 @@ export default function Search({ query, search = '' }) {
   const searchKey = getSearchPath(query, filters) // the same search always gives the same key
   const active = Boolean(query) || filtered
 
-  const [result, setResult] = useState(null) //AI ASSISTED
+  const [result, setResult] = useState(null)
   const currentSearch = result?.key === searchKey ? result : null // AI-assisted - see AI-USAGE.md #7
   const results = currentSearch?.movies ?? [] // AI-assisted - see AI-USAGE.md #7
 
-  useEffect(() => { //AI ASSISTED
+  useEffect(() => {
     if (!query && !hasSearchFilters(filters)) return // AI-assisted - see AI-USAGE.md #7
 
-    const controller = new AbortController() //AI ASSISTED
+    const controller = new AbortController()
     const key = getSearchPath(query, filters) // AI-assisted - see AI-USAGE.md #7
 
     searchMovies(query, { signal: controller.signal, filters }) // AI-assisted - see AI-USAGE.md #7
       .then(({ movies, director }) => { // AI-assisted - see AI-USAGE.md #7
         if (!controller.signal.aborted) setResult({ key, movies, director }) // AI-assisted - see AI-USAGE.md #7
-      }) //AI ASSISTED
-      .catch((error) => { //AI ASSISTED
+      })
+      .catch((error) => {
         if (!controller.signal.aborted) setResult({ key, error: error.message }) // AI-assisted - see AI-USAGE.md #7
-      }) //AI ASSISTED
+      })
 
-    return () => controller.abort() //AI ASSISTED
+    return () => controller.abort()
   }, [query, filters]) // AI-assisted - see AI-USAGE.md #7
 
   // AI-assisted - see AI-USAGE.md #7
@@ -59,8 +60,8 @@ export default function Search({ query, search = '' }) {
         <div className="search-results-bar">
           <p className="section-subtitle" aria-live="polite">
             {!active && 'Type a movie title into the search bar, or choose filters to browse movies.'}
-            {active && !currentSearch && 'Searching for movies…' /* //AI ASSISTED */}
-            {currentSearch?.error /* //AI ASSISTED */}
+            {active && !currentSearch && 'Searching for movies…'}
+            {currentSearch?.error}
             {results.length > 0 && `${results.length} movie${results.length === 1 ? '' : 's'} found`}
             {results.length > 0 && currentSearch.director && ` directed by ${currentSearch.director.name}`}
             {results.length > 0 && '.'}

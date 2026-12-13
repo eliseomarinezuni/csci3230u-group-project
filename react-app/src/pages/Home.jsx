@@ -1,4 +1,5 @@
-import { Link } from 'react-router' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5 (navigation link)
+import { Link } from 'react-router'
 import SearchBar from '../components/SearchBar.jsx'
 
 export default function Home() {
@@ -13,7 +14,7 @@ export default function Home() {
           <p className="search-hint">
             Or <Link to="/search">browse with filters</Link> by year, rating, director, or genre.
           </p>
-          <Link to="/recommended" className="btn btn-primary">Browse Recommended Movies</Link>{/* //AI ASSISTED */}
+          <Link to="/recommended" className="btn btn-primary">Browse Recommended Movies</Link>
         </div>
       </section>
 

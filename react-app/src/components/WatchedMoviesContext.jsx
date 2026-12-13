@@ -1,6 +1,7 @@
 // AI-assisted - see AI-USAGE.md #3
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5 (sign-in navigation)
+import { useNavigate } from 'react-router'
 
 const AccountContext = createContext(null)
 const emptyMovies = []
@@ -30,7 +31,7 @@ async function accountRequest({ action, data, signal } = {}) {
 }
 
 export function WatchedMoviesProvider({ children }) {
-  const navigate = useNavigate() //AI ASSISTED
+  const navigate = useNavigate()
   const [account, setAccount] = useState(null)
   const [loading, setLoading] = useState(true)
   const [pending, setPending] = useState(false)
@@ -72,7 +73,7 @@ export function WatchedMoviesProvider({ children }) {
 
   function setMovieWatched(movie, enabled) { // AI-assisted - see AI-USAGE.md #4
     if (!account) {
-      navigate('/login') //AI ASSISTED
+      navigate('/login')
       return
     }
     return submit('save-movie', { list: 'watchedMovies', movie, enabled })

@@ -1,35 +1,36 @@
-import { useEffect, useState } from 'react' //AI ASSISTED
-import { useNavigate, useParams } from 'react-router' //AI ASSISTED
-import MovieDetails from '../components/MovieDetails.jsx' //AI ASSISTED
-import { withGenreNames } from '../data/searchMovies.js' //AI ASSISTED
-import { getTmdbMovie } from '../data/tmdb.js' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5
+import { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router'
+import MovieDetails from '../components/MovieDetails.jsx'
+import { withGenreNames } from '../data/searchMovies.js'
+import { getTmdbMovie } from '../data/tmdb.js'
 
-export default function MoviePage({ overlay = false }) { //AI ASSISTED
-  const { id } = useParams() //AI ASSISTED
-  const navigate = useNavigate() //AI ASSISTED
-  const [result, setResult] = useState(null) //AI ASSISTED
-  const validId = /^[1-9]\d{0,9}$/.test(id) //AI ASSISTED
-  const current = result?.id === id ? result : null //AI ASSISTED
+export default function MoviePage({ overlay = false }) {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [result, setResult] = useState(null)
+  const validId = /^[1-9]\d{0,9}$/.test(id)
+  const current = result?.id === id ? result : null
 
-  useEffect(() => { //AI ASSISTED
-    if (!validId) return //AI ASSISTED
+  useEffect(() => {
+    if (!validId) return
 
-    const controller = new AbortController() //AI ASSISTED
-    getTmdbMovie(id, { signal: controller.signal }) //AI ASSISTED
-      .then((movie) => { //AI ASSISTED
-        if (!controller.signal.aborted) setResult({ id, movie: withGenreNames(movie) }) //AI ASSISTED
-      }) //AI ASSISTED
-      .catch((error) => { //AI ASSISTED
-        if (!controller.signal.aborted) setResult({ id, error: error.message }) //AI ASSISTED
-      }) //AI ASSISTED
-    return () => controller.abort() //AI ASSISTED
-  }, [id, validId]) //AI ASSISTED
+    const controller = new AbortController()
+    getTmdbMovie(id, { signal: controller.signal })
+      .then((movie) => {
+        if (!controller.signal.aborted) setResult({ id, movie: withGenreNames(movie) })
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) setResult({ id, error: error.message })
+      })
+    return () => controller.abort()
+  }, [id, validId])
 
-  return ( //AI ASSISTED
-    <MovieDetails /* //AI ASSISTED */
-      movie={current?.movie} /* //AI ASSISTED */
-      message={validId ? current?.error ?? 'Loading movie details…' : 'Invalid movie ID.'} /* //AI ASSISTED */
-      onClose={overlay ? () => navigate(-1) : undefined} /* //AI ASSISTED */
-    /> //AI ASSISTED
-  ) //AI ASSISTED
-} //AI ASSISTED
+  return (
+    <MovieDetails
+      movie={current?.movie}
+      message={validId ? current?.error ?? 'Loading movie details…' : 'Invalid movie ID.'}
+      onClose={overlay ? () => navigate(-1) : undefined}
+    />
+  )
+}

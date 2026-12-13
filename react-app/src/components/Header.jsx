@@ -1,4 +1,5 @@
-import { Link } from 'react-router' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5 (navigation links)
+import { Link } from 'react-router'
 import SearchBar from './SearchBar.jsx'
 import { useWatchedMovies } from './WatchedMoviesContext.jsx' // AI-assisted - see AI-USAGE.md #3
 
@@ -8,40 +9,40 @@ export default function Header({ page, searchQuery, searchFilters }) { // AI-ass
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link to="/" className="logo" aria-label="Notflix Home">{/* //AI ASSISTED */}
+        <Link to="/" className="logo" aria-label="Notflix Home">
           NOTFLIX
-        </Link>{/* //AI ASSISTED */}
+        </Link>
 
         <nav aria-label="Main navigation">
           <ul className="nav-list">
             <li>
-              <Link /* //AI ASSISTED */
-                to="/" /* //AI ASSISTED */
+              <Link
+                to="/"
                 className={`nav-link${page === 'home' ? ' active' : ''}`}
                 aria-current={page === 'home' ? 'page' : undefined}
               >
                 Home
-              </Link>{/* //AI ASSISTED */}
+              </Link>
             </li>
 
             <li>
-              <Link /* //AI ASSISTED */
-                to="/recommended" /* //AI ASSISTED */
+              <Link
+                to="/recommended"
                 className={`nav-link${page === 'recommended' ? ' active' : ''}`}
                 aria-current={page === 'recommended' ? 'page' : undefined}
               >
                 Recommended
-              </Link>{/* //AI ASSISTED */}
+              </Link>
             </li>
 
             <li>
-              <Link /* //AI ASSISTED */
-                to="/watched" /* //AI ASSISTED */
+              <Link
+                to="/watched"
                 className={`nav-link${page === 'watched' ? ' active' : ''}`}
                 aria-current={page === 'watched' ? 'page' : undefined}
               >
                 Watched
-              </Link>{/* //AI ASSISTED */}
+              </Link>
             </li>
 
             <li>
@@ -55,12 +56,12 @@ export default function Header({ page, searchQuery, searchFilters }) { // AI-ass
             </li>
 
             <li>
-              <Link to="/genre" /* //AI ASSISTED */
+              <Link to="/genre"
               className={`nav-link${page === 'genre' ? ' active' : ''}`}
               aria-current={page === 'genre' ? 'page' : undefined}
               >
                 Genre
-              </Link>{/* //AI ASSISTED */}
+              </Link>
             </li>
           </ul>
         </nav>
@@ -77,8 +78,8 @@ export default function Header({ page, searchQuery, searchFilters }) { // AI-ass
           </div>
         ) : !loading && (
           <div className="account-nav">
-            <Link className="nav-link" to="/login" aria-current={page === 'login' ? 'page' : undefined}>Log In</Link>{/* //AI ASSISTED */}
-            <Link className="nav-link" to="/signup" aria-current={page === 'signup' ? 'page' : undefined}>Sign Up</Link>{/* //AI ASSISTED */}
+            <Link className="nav-link" to="/login" aria-current={page === 'login' ? 'page' : undefined}>Log In</Link>
+            <Link className="nav-link" to="/signup" aria-current={page === 'signup' ? 'page' : undefined}>Sign Up</Link>
           </div>
         )}
       </div>

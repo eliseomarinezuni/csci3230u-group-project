@@ -1,29 +1,31 @@
-import { searchTmdbMovies } from './tmdb.js' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #1 (TMDB search and genre names)
+import { searchTmdbMovies } from './tmdb.js'
 
-export const movieGenres = { //AI ASSISTED
-  28: 'Action', //AI ASSISTED
-  12: 'Adventure', //AI ASSISTED
-  16: 'Animation', //AI ASSISTED
-  35: 'Comedy', //AI ASSISTED
-  80: 'Crime', //AI ASSISTED
-  99: 'Documentary', //AI ASSISTED
-  18: 'Drama', //AI ASSISTED
-  10751: 'Family', //AI ASSISTED
-  14: 'Fantasy', //AI ASSISTED
-  36: 'History', //AI ASSISTED
-  27: 'Horror', //AI ASSISTED
-  10402: 'Music', //AI ASSISTED
-  9648: 'Mystery', //AI ASSISTED
-  10749: 'Romance', //AI ASSISTED
-  878: 'Sci-Fi', //AI ASSISTED
-  10770: 'TV Movie', //AI ASSISTED
-  53: 'Thriller', //AI ASSISTED
-  10752: 'War', //AI ASSISTED
-  37: 'Western', //AI ASSISTED
+export const movieGenres = {
+  28: 'Action',
+  12: 'Adventure',
+  16: 'Animation',
+  35: 'Comedy',
+  80: 'Crime',
+  99: 'Documentary',
+  18: 'Drama',
+  10751: 'Family',
+  14: 'Fantasy',
+  36: 'History',
+  27: 'Horror',
+  10402: 'Music',
+  9648: 'Mystery',
+  10749: 'Romance',
+  878: 'Sci-Fi',
+  10770: 'TV Movie',
+  53: 'Thriller',
+  10752: 'War',
+  37: 'Western',
 }
 
-export function getSearchQuery(search) { //AI ASSISTED
-  return (new URLSearchParams(search).get('q') ?? '').trim() //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5 (search URL helpers)
+export function getSearchQuery(search) {
+  return (new URLSearchParams(search).get('q') ?? '').trim()
 }
 
 // AI-assisted - see AI-USAGE.md #7
@@ -91,14 +93,14 @@ export function validateSearchFilters(filters, now = new Date()) {
 }
 
 // Returns { movies, director } with readable genre names on each movie
-export default async function searchMovies(query, options) { //AI ASSISTED
+export default async function searchMovies(query, options) {
   const { movies, director } = await searchTmdbMovies(query, options) // AI-assisted - see AI-USAGE.md #7
   return { movies: movies.map(withGenreNames), director } // AI-assisted - see AI-USAGE.md #7
 }
 
 export function withGenreNames(movie) { // AI-assisted - see AI-USAGE.md #3
   return {
-    ...movie, //AI ASSISTED
-    genres: (movie.genreIds ?? []).map((id) => movieGenres[id]).filter(Boolean), //AI ASSISTED
+    ...movie,
+    genres: (movie.genreIds ?? []).map((id) => movieGenres[id]).filter(Boolean),
   }
 }

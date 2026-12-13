@@ -1,11 +1,13 @@
-[build] # //AI ASSISTED
-  command = "npm run build" # //AI ASSISTED
-  publish = "dist" # //AI ASSISTED
+# AI-assisted - see AI-USAGE.md #1
+[build]
+  command = "npm run build"
+  publish = "dist"
 
-[[redirects]] # //AI ASSISTED
-  from = "/api/movies/search" # //AI ASSISTED
-  to = "/.netlify/functions/tmdb-search" # //AI ASSISTED
-  status = 200 # //AI ASSISTED
+# AI-assisted - see AI-USAGE.md #1
+[[redirects]]
+  from = "/api/movies/search"
+  to = "/.netlify/functions/tmdb-search"
+  status = 200
 
 # AI-assisted - see AI-USAGE.md #6
 [[redirects]]
@@ -25,12 +27,14 @@
   to = "/.netlify/functions/recommendations"
   status = 200
 
-[[redirects]] # //AI ASSISTED
-  from = "/api/movies/:id" # //AI ASSISTED
-  to = "/.netlify/functions/tmdb-movie/:id" # //AI ASSISTED
-  status = 200 # //AI ASSISTED
+# AI-assisted - see AI-USAGE.md #5
+[[redirects]]
+  from = "/api/movies/:id"
+  to = "/.netlify/functions/tmdb-movie/:id"
+  status = 200
 
-[[redirects]] # //AI ASSISTED
-  from = "/*" # //AI ASSISTED
-  to = "/index.html" # //AI ASSISTED
-  status = 200 # //AI ASSISTED
+# AI-assisted - see AI-USAGE.md #5
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

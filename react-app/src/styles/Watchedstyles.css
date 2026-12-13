@@ -1,7 +1,8 @@
-.watched-page .watched-body, /* //AI ASSISTED */
-.watched-page .watched-date { /* //AI ASSISTED */
-  display: block; /* //AI ASSISTED */
-} /* //AI ASSISTED */
+/* AI-assisted - see AI-USAGE.md #2 */
+.watched-page .watched-body,
+.watched-page .watched-date {
+  display: block;
+}
 
 .watched-page .watched-body {
   padding: 1rem;

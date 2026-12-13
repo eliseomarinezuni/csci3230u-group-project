@@ -1,20 +1,21 @@
 // AI-assisted - see AI-USAGE.md #3
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router' //AI ASSISTED
+// AI-assisted - see AI-USAGE.md #5 (account links and redirects)
+import { Link, useNavigate } from 'react-router'
 import { useWatchedMovies } from '../components/WatchedMoviesContext.jsx'
 import '../styles/Account.css'
 
 export default function Account({ mode }) {
   const { account, loading, pending, error, clearError, submit } = useWatchedMovies()
-  const navigate = useNavigate() //AI ASSISTED
+  const navigate = useNavigate()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const isSignup = mode === 'signup'
   const title = isSignup ? 'Sign Up' : 'Log In'
 
   useEffect(() => {
-    if (account) navigate('/recommended', { replace: true }) //AI ASSISTED
-  }, [account, navigate]) //AI ASSISTED
+    if (account) navigate('/recommended', { replace: true })
+  }, [account, navigate])
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -43,9 +44,9 @@ export default function Account({ mode }) {
         </button>
       </form>
       {isSignup ? (
-        <p>Already have an account? <Link to="/login" onClick={clearError}>Log in</Link>.</p> //AI ASSISTED
+        <p>Already have an account? <Link to="/login" onClick={clearError}>Log in</Link>.</p>
       ) : (
-        <p>Need an account? <Link to="/signup" onClick={clearError}>Sign up</Link>.</p> //AI ASSISTED
+        <p>Need an account? <Link to="/signup" onClick={clearError}>Sign up</Link>.</p>
       )}
     </main>
   )
