@@ -1,0 +1,68 @@
+/* AI-assisted - see AI-USAGE.md #8 */
+.statistics-page {
+  width: 100%;
+}
+
+.statistics-page a {
+  text-decoration: underline;
+}
+
+.statistics-summary,
+.statistics-charts {
+  display: grid;
+  gap: 1rem;
+}
+
+.statistics-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.statistics-summary > div,
+.statistics-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--surface-hover);
+  border-radius: var(--border-radius);
+  background: var(--surface-color);
+}
+
+.statistics-summary > div {
+  border-top: 2px solid var(--accent-color);
+}
+
+.statistics-summary dt,
+.statistics-panel p {
+  color: var(--text-muted);
+}
+
+.statistics-summary dd {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.statistics-panel h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.statistics-filters {
+  margin-bottom: 1rem;
+}
+
+.statistics-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.statistics-chart-placeholder {
+  display: grid;
+  min-height: 12rem;
+  place-items: center;
+  padding: 1rem;
+  border: 1px dashed var(--text-muted);
+  border-radius: var(--border-radius-sm);
+  text-align: center;
+}

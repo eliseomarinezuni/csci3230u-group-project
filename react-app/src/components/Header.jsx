@@ -55,6 +55,17 @@ export default function Header({ page, searchQuery, searchFilters }) { // AI-ass
               </Link>{/* //AI ASSISTED */}
             </li>
 
+            {/* AI-assisted - see AI-USAGE.md #8 */}
+            <li>
+              <Link
+                to="/statistics"
+                className={`nav-link${page === 'statistics' ? ' active' : ''}`}
+                aria-current={page === 'statistics' ? 'page' : undefined}
+              >
+                Statistics
+              </Link>
+            </li>
+
             <li>
               <Link to="/genre"
               className={`nav-link${page === 'genre' ? ' active' : ''}`}

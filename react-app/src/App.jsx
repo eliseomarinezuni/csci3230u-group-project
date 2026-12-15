@@ -12,6 +12,7 @@ import Search from './pages/Search.jsx'
 import Account from './pages/Account.jsx' // AI-assisted - see AI-USAGE.md #3
 import MoviePage from './pages/MoviePage.jsx'
 import Favourites from './pages/Favourites.jsx'
+import Statistics from './pages/Statistics.jsx'
 import NotFound from './pages/NotFound.jsx'
 import TvPage from './pages/TvPage.jsx' // AI-assisted - see AI-USAGE.md #6
 import { getSearchFilters, getSearchQuery } from './data/searchMovies.js' // AI-assisted - see AI-USAGE.md #7
@@ -21,6 +22,7 @@ const pageTitles = {
   recommended: 'Notflix - Recommended',
   watched: 'Notflix - Watched',
   favourites: 'Notflix - Favourites',
+  statistics: 'Notflix - Statistics',
   genre: 'Notflix - Genre',
   search: 'Notflix - Search',
   login: 'Notflix - Log In', // AI-assisted - see AI-USAGE.md #3
@@ -58,6 +60,8 @@ export default function App() {
         <Route path="/recommended" element={<Recommended />} />
         <Route path="/watched" element={<Watched />} />
         <Route path="/favourites" element={<Favourites />} />//AI ASSISTED
+        {/* AI-assisted - see AI-USAGE.md #8 */}
+        <Route path="/statistics" element={<Statistics />} />
         {/* AI-assisted - see AI-USAGE.md #6: /genre opens all movies */}
         <Route path="/genre" element={<Navigate to="/genre/movie/all" replace />} />
         <Route path="/genre/:mediaType/:genreSlug" element={<Genre />} />

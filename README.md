@@ -142,5 +142,13 @@ This repository will contain the source code and documentation for our CSCI 3230
 
 We will use GitHub Issues and GitHub Projects to organize tasks, track progress, and collaborate as a team.
 
-Current Milestone
-M2 - React Foundation
+## Milestone 4 · Statistics and Recharts
+
+[Recharts](https://recharts.github.io/en-US/guide/) is a React charting library.
+We chose it because its reusable components make it easy to build interactive
+charts from our movie data.
+
+Open **Statistics** from the navigation or go to `/statistics`. The dashboard
+uses your Watched and Favourites lists to show your total watched movies, total
+favourites, average TMDB rating for watched movies, and most watched genre. It
+includes placeholders for three charts and a date-range filter.

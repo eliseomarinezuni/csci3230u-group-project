@@ -229,3 +229,23 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
 - **What it produced & what I changed:** The AI produced a comprehensive search filtering system that hooks into TMDB API which allows filtering movies by the name of the director, the year it was released, it's rating, and it's genre. The AI also added a "Sort by" dropdown menu that allows a user to sort the movies resulting from their query by the newest first, oldest first, highest rated, or best match to their specific query. The AI seamlessly implemented these changes into the existing site design prompting me for design change approval, which was ultimately modified by me to better flow with the site's aesthetics.
 
 ---
+
+### #8 - Statistics dashboard foundation
+
+- **Date:** 2026-12-14
+- **Member:** Eliseo Marinez
+- **Tool / model:** ChatGPT (Codex)
+- **Files:** `README.md`, `package.json`, `package-lock.json`, `react-app/src/App.jsx`, `react-app/src/components/Header.jsx`, `react-app/src/data/statistics.js`, `react-app/src/pages/Statistics.jsx`, `react-app/src/styles/Statistics.css`, `test/statistics.test.mjs`
+- **Prompt (verbatim):**
+
+  ````text
+  Implement Recharts, give me the code for the Statistics route, summary cards, and chart and filter integration points. Other members of my group will continue from there. Make place holders for the genre distribution, monthly viewing activity, and movies by release decade. Also create a demo account with movies added from the past to allow us to test it with a real looking account.
+  ````
+
+- **Follow-up prompt (demo password omitted):**
+
+  ```text
+  do not add all of that and do not put ai assisted beside it, just add the stuff about recharts and statistics, also i dont want a seed stuff its not really that serious so it can just be an account with simplecredentials like demo_notflix and the password can be [omitted]. no seed stuff.
+  ```
+
+- **What it produced & what I changed:** Codex installed Recharts and added the Statistics route, summary cards, and chart and filter integration points. At my request, Codex shortened the README and revised the setup to use a regular local test account. The changes are pending my review.
