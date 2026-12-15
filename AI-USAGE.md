@@ -249,3 +249,32 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
   ```
 
 - **What it produced & what I changed:** Codex installed Recharts and added the Statistics route, summary cards, and chart and filter integration points. At my request, Codex shortened the README and revised the setup to use a regular local test account. The changes are pending my review.
+
+---
+
+### #9 - Monthly viewing activity
+
+- **Date:** 2026-12-15
+- **Member:** Andy Lopez
+- **Tool / model:** ChatGPT (Codex)
+- **Files:** `react-app/src/components/MonthlyViewingChart.jsx`, `react-app/src/data/statistics.js`, `react-app/src/pages/Statistics.jsx`, `test/monthly-viewing.test.mjs`, `test/statistics.test.mjs`
+- **Prompt (verbatim):**
+
+  ```text
+  Here are overall instructions:
+
+  I set up the Statistics page and summary cards. Here’s what to do.&#x20;
+
+  - Once the Statistics changes are on main, run git pull and npm install.
+  - Open /statistics to see the dashboard and placeholders.
+  - Build your chart as a separate component. In react-app/src/pages/Statistics.jsx, import it and replace Chart: null in your assigned slot. Each chart gets watchedMovies as a prop.
+  - Use ResponsiveContainer with a set height so the chart fits on smaller screens.
+  - Once the dashboard is deployed, test with our shared demo_notflix account. It has 60 watched movies, 15 favourites, and 12 months of viewing history. Now following the rules and instructions set into place this is what my portion needs to achieve:&#x20;
+
+    Monthly viewing activity line chart&#x20;
+    - Group movies by the month in watchedOn. Put the months in order and show zero for any month with no views.
+    - Build a Recharts LineChart with the months along the bottom and watched counts on the side. Show both in the tooltip.
+    - Test missing dates, months with zero views, and dates that cross from December to January. Implement this
+  ```
+
+- **What it produced & what I changed:** Codex added the monthly line chart, grouped the stored dates by month, filled gaps with zero counts, and wrote tests for the date handling and dashboard integration. The changes are pending my review.

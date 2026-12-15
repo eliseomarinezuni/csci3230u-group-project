@@ -31,3 +31,32 @@ export function summarizeMovies(watchedMovies, favouriteMovies) {
     mostWatchedGenre,
   }
 }
+
+// AI-assisted - see AI-USAGE.md #9
+export function getMonthlyViewingActivity(watchedMovies) {
+  const countsByMonth = new Map()
+
+  for (const { watchedOn } of watchedMovies) {
+    if (typeof watchedOn !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(watchedOn)) continue
+
+    const date = new Date(watchedOn)
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== watchedOn) continue
+
+    const month = watchedOn.slice(0, 7)
+    countsByMonth.set(month, (countsByMonth.get(month) ?? 0) + 1)
+  }
+
+  if (countsByMonth.size === 0) return []
+
+  const months = [...countsByMonth.keys()].sort()
+  const firstMonth = new Date(`${months[0]}-01`)
+  const lastMonth = new Date(`${months.at(-1)}-01`)
+  const activity = []
+
+  for (const date = firstMonth; date <= lastMonth; date.setUTCMonth(date.getUTCMonth() + 1)) {
+    const month = date.toISOString().slice(0, 7)
+    activity.push({ month, count: countsByMonth.get(month) ?? 0 })
+  }
+
+  return activity
+}
