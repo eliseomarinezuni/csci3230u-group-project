@@ -4,6 +4,8 @@
 
 **Netlify Domain** https://csci3230u-group-project.netlify.app/
 
+**Tiktok Video** https://drive.google.com/file/d/1E_DJgL9RCKZ2PyTENBaCY9GNqUOHRlFD/view?usp=sharing
+
 **Team Members:** 
 | Name | Role/Interest |
 | ---- | ------------- |
