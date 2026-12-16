@@ -124,4 +124,7 @@ test('statistics renders loading, guest, empty, and populated dashboard states',
   }
   assert.match(renderFilter({ startDate: '2026-05-10', endDate: '2026-05-01', invalid: true }), /start date must be on or before the end date/i)
   assert.match(renderFilter({ startDate: '2026-01-01', endDate: '2026-01-31', noResults: true }), /No watched movies fall in this date range/)
+  assert.match(populated, /No release years are available/)
+  const released = render({ account: {}, watchedMovies: [{ releaseYear: 1994 }] })
+  assert.match(released, /Donut chart of watched movies by release decade/)
 })
