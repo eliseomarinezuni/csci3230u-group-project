@@ -1,9 +1,11 @@
 // AI-assisted - see AI-USAGE.md #8
+import { useState } from 'react'
 import { Link } from 'react-router'
 import MonthlyViewingChart from '../components/MonthlyViewingChart.jsx'
 import { useWatchedMovies } from '../components/WatchedMoviesContext.jsx'
-import { summarizeMovies } from '../data/statistics.js'
+import { filterWatchedMoviesByDate, summarizeMovies } from '../data/statistics.js'
 import GenreDistributionChart from '../components/GenreDistributionChart.jsx'
+import DateFilter from '../components/DateFilter.jsx' // AI-assisted - see AI-USAGE.md #11
 import '../styles/Statistics.css'
 
 const chartSlots = [
@@ -13,8 +15,11 @@ const chartSlots = [
 ]
 
 export function StatisticsDashboard({ account, loading, error, watchedMovies, favouriteMovies }) {
+  const [startDate, setStartDate] = useState('') // AI-assisted - see AI-USAGE.md #11
+  const [endDate, setEndDate] = useState('')
   const { watchedCount, favouriteCount, averageRating, mostWatchedGenre } =
     summarizeMovies(watchedMovies, favouriteMovies)
+  const { movies: chartMovies, invalid, noResults } = filterWatchedMoviesByDate(watchedMovies, startDate, endDate)
 
   return (
     <main className="page-section statistics-page" aria-labelledby="statistics-title">
@@ -40,13 +45,24 @@ export function StatisticsDashboard({ account, loading, error, watchedMovies, fa
             <>
               <section className="statistics-panel statistics-filters" aria-labelledby="statistics-filters-title">
                 <h2 id="statistics-filters-title">Date range</h2>
-                <p>Date-range filter placeholder</p>
+                <DateFilter
+                  startDate={startDate}
+                  endDate={endDate}
+                  onStartDateChange={setStartDate}
+                  onEndDateChange={setEndDate}
+                  onReset={() => {
+                    setStartDate('')
+                    setEndDate('')
+                  }}
+                  invalid={invalid}
+                  noResults={noResults}
+                />
               </section>
               <div className="statistics-charts">
                 {chartSlots.map(({ id, title, Chart }) => (
                   <section className="statistics-panel" aria-labelledby={id} key={id}>
                     <h2 id={id}>{title}</h2>
-                    {Chart ? <Chart watchedMovies={watchedMovies} /> : (
+                    {Chart ? <Chart watchedMovies={chartMovies} /> : (
                       <p className="statistics-chart-placeholder">Chart placeholder</p>
                     )}
                   </section>

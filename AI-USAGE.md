@@ -292,5 +292,27 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
 
   ```
 
-- **What it produced & what I changed:** Claude added a Recharts bar chart that counts each movie once per genre and displays it in the statistics tab. The chart is sorted from highest to lowest count, and has a scroll wheel when the chart gets too long. I kept all the changes made 
+- **What it produced & what I changed:** Claude added a Recharts bar chart that counts each movie once per genre and displays it in the statistics tab. The chart is sorted from highest to lowest count, and has a scroll wheel when the chart gets too long. I kept all the changes made
+
+---
+
+### #11 - Statistics date-range filter
+
+- **Date:** 2026-12-16
+- **Member:** Dave
+- **Tool / model:** Grok 4.7
+- **Files:** `react-app/src/components/DateFilter.jsx`, `react-app/src/pages/Statistics.jsx`, `react-app/src/data/statistics.js`, `react-app/src/styles/Statistics.css`, `test/statistics.test.mjs`
+- **Prompt (verbatim):**
+
+  ```text
+  Your task is as follows:
+
+  * Replace the date-range placeholder with labelled start and end date inputs and a reset button. The placeholder is in Statistics.jsx (41-44) .
+  * Filter movies by watchedOn, include both selected dates, and pass the filtered list to all three charts.
+  * Show a message for invalid date ranges and for ranges with no results.
+
+  You should only be editing or adding code. You should NOT be removing any existing code that is not the placeholder. You may add a new component "DateFilter.jsx" in src/components/.
+  ```
+
+- **What it produced & what I changed:** The assistant replaced the date-range placeholder with labelled start and end date inputs and a reset button, filtered watched movies by `watchedOn` (including both selected dates), and passed that list to every chart. Invalid ranges and ranges with no matches each show a message. The changes are pending review. 
 

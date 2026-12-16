@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import { createServer } from 'vite'
-import { summarizeMovies } from '../react-app/src/data/statistics.js'
+import { filterWatchedMoviesByDate, summarizeMovies } from '../react-app/src/data/statistics.js'
 
 test('summary excludes missing ratings and breaks genre ties alphabetically', () => {
   const watched = [
@@ -27,6 +27,51 @@ test('summary excludes missing ratings and breaks genre ties alphabetically', ()
     mostWatchedGenre: null,
   })
   assert.equal(summarizeMovies([{ rating: null }, {}], []).averageRating, null)
+})
+
+// AI-assisted - see AI-USAGE.md #11
+test('date filter includes both selected dates and reports invalid or empty ranges', () => {
+  const watched = [
+    { id: 'start', watchedOn: '2026-03-01' },
+    { id: 'middle', watchedOn: '2026-03-15' },
+    { id: 'end', watchedOn: '2026-03-31' },
+    { id: 'after', watchedOn: '2026-04-01' },
+    { id: 'undated' },
+    { id: 'invalid', watchedOn: '2026-02-30' },
+  ]
+
+  assert.deepEqual(
+    filterWatchedMoviesByDate(watched, '2026-03-01', '2026-03-31').movies.map((movie) => movie.id),
+    ['start', 'middle', 'end'],
+  )
+  assert.equal(filterWatchedMoviesByDate(watched, '2026-03-01', '2026-03-31').noResults, false)
+
+  assert.deepEqual(
+    filterWatchedMoviesByDate(watched, '2026-03-15', '').movies.map((movie) => movie.id),
+    ['middle', 'end', 'after'],
+  )
+  assert.deepEqual(
+    filterWatchedMoviesByDate(watched, '', '2026-03-01').movies.map((movie) => movie.id),
+    ['start'],
+  )
+
+  const sameDay = filterWatchedMoviesByDate(watched, '2026-03-15', '2026-03-15')
+  assert.deepEqual(sameDay.movies.map((movie) => movie.id), ['middle'])
+
+  const empty = filterWatchedMoviesByDate(watched, '2025-01-01', '2025-01-31')
+  assert.deepEqual(empty.movies, [])
+  assert.equal(empty.noResults, true)
+  assert.equal(empty.invalid, false)
+
+  const invalid = filterWatchedMoviesByDate(watched, '2026-04-02', '2026-04-01')
+  assert.equal(invalid.invalid, true)
+  assert.equal(invalid.noResults, false)
+  assert.equal(invalid.movies, watched)
+
+  const cleared = filterWatchedMoviesByDate(watched, '', '')
+  assert.equal(cleared.movies, watched)
+  assert.equal(cleared.invalid, false)
+  assert.equal(cleared.noResults, false)
 })
 
 test('statistics renders loading, guest, empty, and populated dashboard states', async (t) => {
@@ -53,7 +98,7 @@ test('statistics renders loading, guest, empty, and populated dashboard states',
     watchedMovies: [{ rating: 8.5, genres: ['Drama'] }],
     favouriteMovies: [{}],
   })
-  for (const label of ['Date-range filter placeholder', 'Genre distribution',
+  for (const label of ['Start date', 'End date', 'Reset', 'Genre distribution',
     'Monthly viewing activity', 'Movies by release decade', '8.5 / 10']) {
     assert.ok(populated.includes(label), label)
   }
@@ -62,4 +107,21 @@ test('statistics renders loading, guest, empty, and populated dashboard states',
   assert.match(populated, /No watch dates are available/)
   const dated = render({ account: {}, watchedMovies: [{ watchedOn: '2026-12-01' }] })
   assert.match(dated, /recharts-responsive-container/)
+
+  // AI-assisted - see AI-USAGE.md #11
+  const { default: DateFilter } = await vite.ssrLoadModule('/src/components/DateFilter.jsx')
+  function renderFilter(props) {
+    return renderToStaticMarkup(createElement(DateFilter, {
+      startDate: '',
+      endDate: '',
+      onStartDateChange() {},
+      onEndDateChange() {},
+      onReset() {},
+      invalid: false,
+      noResults: false,
+      ...props,
+    }))
+  }
+  assert.match(renderFilter({ startDate: '2026-05-10', endDate: '2026-05-01', invalid: true }), /start date must be on or before the end date/i)
+  assert.match(renderFilter({ startDate: '2026-01-01', endDate: '2026-01-31', noResults: true }), /No watched movies fall in this date range/)
 })
