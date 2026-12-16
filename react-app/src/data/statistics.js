@@ -60,3 +60,24 @@ export function getMonthlyViewingActivity(watchedMovies) {
 
   return activity
 }
+
+// AI-assisted - see AI-USAGE.md #10
+export function getGenreDistribution(watchedMovies) {
+  const countsByGenre = new Map()
+
+  for (const movie of watchedMovies ?? []) {
+    const genres = Array.isArray(movie?.genres) ? movie.genres : []
+    const names = genres
+      .filter((genre) => typeof genre === 'string')
+      .map((genre) => genre.trim())
+      .filter((genre) => genre !== '')
+
+    for (const genre of new Set(names)) { //if movie has same genre
+      countsByGenre.set(genre, (countsByGenre.get(genre) ?? 0) + 1)
+    }
+  }
+
+  return [...countsByGenre]
+    .map(([genre, count]) => ({ genre, count }))
+    .sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre, 'en'))
+}

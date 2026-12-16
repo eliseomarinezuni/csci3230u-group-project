@@ -278,3 +278,19 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
   ```
 
 - **What it produced & what I changed:** Codex added the monthly line chart, grouped the stored dates by month, filled gaps with zero counts, and wrote tests for the date handling and dashboard integration. The changes are pending my review.
+
+### #10 - Genre Bar Chart
+
+- **Date:** 2026-12-15
+- **Member:** Julia Pajaro
+- **Tool / model:** Claude 
+- **Files:** `react-app/src/components/GenreDistributionChart.jsx`, `react-app/src/data/statistics.js`, `react-app/src/pages/Statistics.jsx`, `test/genre-distribution.test.mjs`
+- **Prompt (verbatim):**
+
+  ```text
+  Help me create the bar chart for the genre distribution, make sure to build it in a separate component in react-app/src/pages/Statistics.jsx + included files of the project 
+
+  ```
+
+- **What it produced & what I changed:** Claude added a Recharts bar chart that counts each movie once per genre and displays it in the statistics tab. The chart is sorted from highest to lowest count, and has a scroll wheel when the chart gets too long. I kept all the changes made 
+
