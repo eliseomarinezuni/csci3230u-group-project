@@ -53,6 +53,73 @@
   margin-bottom: 1rem;
 }
 
+/* AI-assisted - see AI-USAGE.md #11 */
+.statistics-date-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+.statistics-date-filter__field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: min(100%, 11rem);
+}
+
+.statistics-date-filter label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.statistics-date-filter input {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  color: var(--text-color);
+  color-scheme: dark;
+  background: var(--bg-color);
+  border: 1px solid var(--text-muted);
+  border-radius: var(--border-radius-sm);
+  font: inherit;
+}
+
+.statistics-date-filter input:focus-visible,
+.statistics-date-filter button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+
+.statistics-date-filter input[aria-invalid="true"] {
+  border-color: #ffb3ae;
+}
+
+.statistics-date-filter button {
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--border-radius-sm);
+  background: var(--surface-hover);
+  color: var(--text-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.statistics-date-filter button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statistics-date-filter__message {
+  flex-basis: 100%;
+  margin: 0.25rem 0 0;
+}
+
+.statistics-filters .statistics-date-filter__message--invalid {
+  color: #ffb3ae;
+}
+
 .statistics-charts {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }

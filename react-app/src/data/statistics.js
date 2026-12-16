@@ -32,6 +32,33 @@ export function summarizeMovies(watchedMovies, favouriteMovies) {
   }
 }
 
+// AI-assisted - see AI-USAGE.md #11
+function isWatchedOnDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(value)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+export function filterWatchedMoviesByDate(watchedMovies, startDate = '', endDate = '') {
+  const start = startDate || ''
+  const end = endDate || ''
+  const invalid = Boolean(start && end && start > end)
+
+  if (invalid || (!start && !end)) {
+    return { movies: watchedMovies, invalid, noResults: false }
+  }
+
+  const movies = watchedMovies.filter((movie) => {
+    const watchedOn = movie?.watchedOn
+    if (!isWatchedOnDate(watchedOn)) return false
+    if (start && watchedOn < start) return false
+    if (end && watchedOn > end) return false
+    return true
+  })
+
+  return { movies, invalid: false, noResults: movies.length === 0 }
+}
+
 // AI-assisted - see AI-USAGE.md #9
 export function getMonthlyViewingActivity(watchedMovies) {
   const countsByMonth = new Map()
