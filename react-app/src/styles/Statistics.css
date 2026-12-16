@@ -66,3 +66,18 @@
   border-radius: var(--border-radius-sm);
   text-align: center;
 }
+
+/* AI-assisted - see AI-USAGE.md #10 */
+.genre-chart-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 8px;
+  border-radius: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-hover) var(--surface-hover);
+}
+
+.genre-chart-scroll:focus-visible {
+  outline: 2px solid var(--accent-hover);
+  outline-offset: 4px;
+}

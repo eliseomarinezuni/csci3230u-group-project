@@ -3,10 +3,11 @@ import { Link } from 'react-router'
 import MonthlyViewingChart from '../components/MonthlyViewingChart.jsx'
 import { useWatchedMovies } from '../components/WatchedMoviesContext.jsx'
 import { summarizeMovies } from '../data/statistics.js'
+import GenreDistributionChart from '../components/GenreDistributionChart.jsx'
 import '../styles/Statistics.css'
 
 const chartSlots = [
-  { id: 'genre-distribution', title: 'Genre distribution', Chart: null },
+  { id: 'genre-distribution', title: 'Genre distribution', Chart: GenreDistributionChart }, 
   { id: 'monthly-viewing', title: 'Monthly viewing activity', Chart: MonthlyViewingChart }, // AI-assisted - see AI-USAGE.md #9
   { id: 'release-decades', title: 'Movies by release decade', Chart: null },
 ]
