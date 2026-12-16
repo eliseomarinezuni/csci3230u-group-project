@@ -62,4 +62,9 @@ test('statistics renders loading, guest, empty, and populated dashboard states',
   assert.match(populated, /No watch dates are available/)
   const dated = render({ account: {}, watchedMovies: [{ watchedOn: '2026-12-01' }] })
   assert.match(dated, /recharts-responsive-container/)
+
+  // AI-assisted - see AI-USAGE.md #11
+  assert.match(populated, /No release years are available/)
+  const released = render({ account: {}, watchedMovies: [{ releaseYear: 1994 }] })
+  assert.match(released, /Donut chart of watched movies by release decade/)
 })

@@ -294,3 +294,25 @@ Also drop a marker where the code lives: `// AI-assisted - see AI-USAGE.md #<n>`
 
 - **What it produced & what I changed:** Claude added a Recharts bar chart that counts each movie once per genre and displays it in the statistics tab. The chart is sorted from highest to lowest count, and has a scroll wheel when the chart gets too long. I kept all the changes made 
 
+
+---
+
+### #11 - Release Decade Donut Chart
+
+- **Date:** 2026-12-16
+- **Member:** Zachary Tennant
+- **Tool / model:** Claude Sonnet 4.5
+- **Files:** `react-app/src/components/ReleaseDecadesChart.jsx` (new), `react-app/src/data/statistics.js`, `react-app/src/pages/Statistics.jsx`, `test/release-decades.test.mjs` (new), `test/statistics.test.mjs`
+- **Prompt (verbatim):**
+
+  ```text
+  I need you to help me create a donut chart (named "release-decades" under the "chartSlots" constant) using Recharts utilizing the following guidelines:
+
+  * Group movies by decade using releaseDate, with releaseYear as a fallback. For example, 1994 belongs in the 1990s.
+  * Build a Recharts PieChart with an inner radius to make a donut. Add a legend and a tooltip with the movie count for each decade.
+  * Test decade boundaries, missing release years, and movies that only have releaseYear.
+  * Build your chart as a separate component. In react-app/src/pages/Statistics.jsx, import it and replace Chart: null in your assigned slot. Each chart gets watchedMovies as a prop.
+  * Use ResponsiveContainer with a set height so the chart fits on smaller screens.
+  ```
+
+- **What it produced & what I changed:** Claude added the donut chart component with a legend + tooltip, a helper that groups movies by release decade, as well as tests for decade boundaries, missing years, and the releaseYear fallback. I approved all changes, and kept the work produced by Claude.

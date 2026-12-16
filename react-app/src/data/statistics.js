@@ -81,3 +81,26 @@ export function getGenreDistribution(watchedMovies) {
     .map(([genre, count]) => ({ genre, count }))
     .sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre, 'en'))
 }
+
+// AI-assisted - see AI-USAGE.md #11
+function getReleaseYear(movie) {
+  // Read the year from the text: a Date would shift January 1 into the previous year in our time zone.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(movie?.releaseDate ?? '')) return Number(movie.releaseDate.slice(0, 4))
+  return Number.isInteger(movie?.releaseYear) ? movie.releaseYear : null
+}
+
+export function getReleaseDecades(watchedMovies) {
+  const countsByDecade = new Map()
+
+  for (const movie of watchedMovies ?? []) {
+    const year = getReleaseYear(movie)
+    if (year === null) continue
+
+    const decade = Math.floor(year / 10) * 10
+    countsByDecade.set(decade, (countsByDecade.get(decade) ?? 0) + 1)
+  }
+
+  return [...countsByDecade]
+    .sort(([a], [b]) => a - b)
+    .map(([decade, count]) => ({ decade, label: `${decade}s`, count }))
+}

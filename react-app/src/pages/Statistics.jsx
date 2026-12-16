@@ -4,12 +4,13 @@ import MonthlyViewingChart from '../components/MonthlyViewingChart.jsx'
 import { useWatchedMovies } from '../components/WatchedMoviesContext.jsx'
 import { summarizeMovies } from '../data/statistics.js'
 import GenreDistributionChart from '../components/GenreDistributionChart.jsx'
+import ReleaseDecadesChart from '../components/ReleaseDecadesChart.jsx'
 import '../styles/Statistics.css'
 
 const chartSlots = [
   { id: 'genre-distribution', title: 'Genre distribution', Chart: GenreDistributionChart }, 
   { id: 'monthly-viewing', title: 'Monthly viewing activity', Chart: MonthlyViewingChart }, // AI-assisted - see AI-USAGE.md #9
-  { id: 'release-decades', title: 'Movies by release decade', Chart: null },
+  { id: 'release-decades', title: 'Movies by release decade', Chart: ReleaseDecadesChart }, // AI-assisted - see AI-USAGE.md #11
 ]
 
 export function StatisticsDashboard({ account, loading, error, watchedMovies, favouriteMovies }) {

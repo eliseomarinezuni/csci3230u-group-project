@@ -150,5 +150,4 @@ charts from our movie data.
 
 Open **Statistics** from the navigation or go to `/statistics`. The dashboard
 uses your Watched and Favourites lists to show your total watched movies, total
-favourites, average TMDB rating for watched movies, and most watched genre. It
-includes placeholders for three charts and a date-range filter.
+favourites, average TMDB rating for watched movies, and most watched genre.
